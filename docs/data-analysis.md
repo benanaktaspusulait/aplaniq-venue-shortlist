@@ -36,7 +36,9 @@ The Dutch part-day price has explicit locale context and is represented as 420,0
 
 Availability supports the observed March weekday rules, exact dates, exceptions, Q1 closure and lead time. Yearless March claims use a caller-supplied year and produce a diagnostic. Vague and monthless phrases remain unresolved. Travel and mandatory extra-cost notes are retained as text. The normaliser neither estimates these amounts nor verifies transport or bookings. The R2 correction reports repeated JSON members and rejects the affected row or ambiguous envelope. The original export has none.
 
-## Eligibility and ranking validation
+## Original eligibility and ranking validation
+
+This section records the initial assessment under PD-001–PD-007. See the [current shortlist](shortlist.md) for the reassessment against the client’s answers.
 
 The unchanged original export produced 30 source rows, 30 normalised rows, 30 entities, no rejected input rows and 36 ingestion diagnostics. No pair was confirmed identical. Six listings form three potential pairs. `v004/v005`, `v009/v010` and `v023/v024` keep their source evidence and identity warnings.
 

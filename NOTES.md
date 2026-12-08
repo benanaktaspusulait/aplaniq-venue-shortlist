@@ -1,10 +1,19 @@
 # Assessment notes
 
+## Client follow-up
+
+- I made 120 attendees the planning headcount and moved otherwise viable 80-person venues to their own list.
+- I updated the date screen to 9–25 March 2027, with 16 and 18 March preferred, and marked event slots for confirmation.
+- I compared venue hire and AV against €15,000 excluding VAT, took catering out of the comparison and flagged quotes that need itemisation.
+- I rechecked the rail journey from Utrecht Centraal and the walk from the arrival station, then revised the follow-up order.
+
+I used agent-generated assumptions (PD-001–PD-007) in the first version because the client's answers were outstanding. I steered the resubmission with the confirmed answers, made wheelchair access to the plenary and breakouts a hard gate, separated the 80-person options and kept uncertain venues visible with “accessibility to be confirmed”. I used Codex for the evidence review and documentation. The [revised shortlist](docs/shortlist.md) is the resubmission. The CLI transcript shows the original assessment.
+
 ## Spec and assumptions
 
-The client wants a rail-accessible partner-day venue with a plenary, three to four breakouts, wheelchair access, acceptable daylight and Wi-Fi. They expect about 80 people and may reach 120. Thursday is preferred and Tuesday is accepted. The approximate €15,000 budget might exclude catering.
+In the first brief, the client wanted a rail-accessible partner-day venue with a plenary, three to four breakouts, wheelchair access, acceptable daylight and Wi-Fi. They initially expected about 80 people and might reach 120. Thursday was preferred and Tuesday was accepted. The approximate €15,000 budget might have excluded catering.
 
-The candidate accepted 80 seated attendees, at least three simultaneous usable breakouts and 11, 16 or 18 March 2027 as working values. The export is unverified. Shortlist evidence supports comparison, with route, toilet, quote and reservation details to be checked before booking. Ask Joa about dates, headcount and setup, budget inclusions and required access facilities. The three questions are [recorded in English](docs/requirements.md#three-proposed-client-questions) and remain unsent. UI, API, auth, deployment, AWS, databases and booking are outside the CLI.
+The candidate accepted 80 seated attendees, at least three simultaneous usable breakouts and 11, 16 or 18 March 2027 as working values. The export is unverified. Shortlist evidence supports comparison, with route, toilet, quote and reservation details to be checked before booking. I recorded the three original [proposed questions](docs/requirements.md#three-proposed-client-questions). The resubmission uses the answers supplied in the follow-up. UI, API, auth, deployment, AWS, databases and booking are outside the CLI.
 
 ## Product decisions
 

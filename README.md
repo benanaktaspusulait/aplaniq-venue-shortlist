@@ -1,8 +1,8 @@
 # AplanIQ Venue Shortlist
 
-A local Rust CLI that compares venue listings for an 80-person partner day near Utrecht, with a separate 120-person expansion assessment. It explains which venues meet the working requirements, which need confirmation and which fail.
+The [revised venue shortlist](docs/shortlist.md) is the current submission for the partner day near Utrecht. It assesses all 30 listings for 120 attendees and gives 80-person options separately. The [requirements and decision trace](docs/requirements.md) record the client's answers and the assumptions they superseded.
 
-## Run locally
+## Run the original assessment CLI
 
 Use rustup with the [pinned Rust 1.100.0 toolchain](rust-toolchain.toml). From the repository root, run:
 
@@ -14,25 +14,11 @@ cargo run --locked -- --venues venues.json
 - `--help` prints usage and `--version` prints the application version. Run either option by itself.
 - After `cargo build --release --locked`, the equivalent binary invocation is `target/release/venue-shortlist --venues venues.json`.
 
-## Read the report
+## Read the original CLI report
 
-The request uses a **EUR 15,000 all-in planning cap**, at least three simultaneous breakout rooms, wheelchair access, and 11, 16 and 18 March 2027. Thursday is preferred. The report offers preliminary recommendations from an unverified export. Confirm the event hours, final quote, room configuration and accessible facilities with the venue before booking. A conditional result lists evidence to verify. Unknown charges remain unresolved.
+The CLI reproduces the first submission under PD-001–PD-007, including its 80-first ranking, the €15,000 all-in planning cap and the original three-date window. See the [historical CLI transcript](docs/cli-output.txt) and the [data audit](docs/data-analysis.md) for that assessment.
 
-The recorded run includes these lines.
-
-```text
-  Source records: 30
-  80 attendees: 3 eligible, 19 require confirmation, 8 rejected
-  120 attendees: 1 eligible, 16 require confirmation, 13 rejected
-
-Ranked eligible shortlist
-  1. De Stadstuin [v019]
-     Recommended date: Thursday 11 March 2027
-     Other supported dates: Tuesday 16 March 2027, Thursday 18 March 2027
-     Price: preliminary package EUR 6,320.00.
-```
-
-See the [complete CLI transcript](docs/cli-output.txt) and the [data audit](docs/data-analysis.md). The report goes to stdout. Recoverable source-row diagnostics and fatal errors go to stderr. Exit code `0` includes a valid empty shortlist and datasets with recoverable row errors. Code `2` means invalid arguments. Code `1` means an input or output failure. Fatal input errors prevent a partial report.
+The report goes to stdout. Recoverable source-row diagnostics and fatal errors go to stderr. Exit code `0` includes a valid empty shortlist and datasets with recoverable row errors. Code `2` means invalid arguments. Code `1` means an input or output failure. Fatal input errors prevent a partial report.
 
 ## Verify changes
 

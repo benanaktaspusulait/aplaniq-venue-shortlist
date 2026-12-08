@@ -1,27 +1,38 @@
 # Venue Shortlist requirements
 
-Source: Aplaniq Engineer Assignment, pp. 1–2. The classifications below reflect the fictional client message. PD-001–007 are candidate-approved working assumptions following human review. No answers have been received from Joa. Shortlist eligibility is preliminary and uses the unverified export. Booking readiness requires independent verification of the venue, access, quote and slot.
+Sources are the Aplaniq Engineer Assignment (pp. 1–2) and the client's follow-up supplied in the resubmission brief. The follow-up controls wherever the first submission used a conflicting assumption. See the [revised shortlist](shortlist.md) for the current assessment. The export remains unverified.
 
 ## Client requirements
 
-| ID | Topic | Classification | What the client said or left open |
+| ID | Topic | Classification | Confirmed requirement or open detail |
 | --- | --- | --- | --- |
-| REQ-01 | Attendance | Ambiguous requirement | About 80, possibly 120, with the count known in January. The shortlist's planning threshold is open. |
-| REQ-02 | Plenary and breakout rooms | Confirmed hard requirement | One plenary and three to four breakout rooms. Seating layout, concurrent use, and whether four are essential need clarification. |
-| REQ-03 | Budget, catering and VAT | Ambiguous requirement | Approximately €15,000 all-in, though catering might be separate. A firm ceiling, included services and VAT treatment are unspecified. |
-| REQ-04 | Date window and duration | Ambiguous requirement | Probably mid-March. The year, exact dates and hours are unspecified. |
-| REQ-05 | Weekday | Soft preference | Thursday is preferred. Tuesday is expressly acceptable. Other weekdays have no affirmative support in the message. |
-| REQ-06 | Rail access | Confirmed hard requirement | Near Utrecht Centraal or easy by train for people coming from Amsterdam and Eindhoven. The limits for both alternatives are open. |
-| REQ-07 | Wheelchair access | Confirmed hard requirement | Several attendees use wheelchairs. The client has yet to specify the facilities, routes and evidence needed. |
-| REQ-08 | Natural light and Wi-Fi | Quality requirement with ambiguous threshold | The client wants to avoid a repeat of last year. The working decision rejects explicitly unacceptable evidence and ranks the strength of acceptable evidence. |
-| REQ-09 | Reply this week | Out of scope for the CLI | A service deadline for the planner. The CLI produces a local report. |
-| ASM-01 | Reference values and evidence policy | Candidate-approved assumption | The headcounts, dates, thresholds, evidence rules and ranking order appear below. |
+| REQ-01 | Attendance | Hard requirement | Plan for 120 attendees in the main shortlist. List suitable venues that can seat 80 but fall short of 120 separately. |
+| REQ-02 | Plenary and breakout rooms | Hard requirement | One plenary and three to four breakout rooms. Screen for at least three usable simultaneous breakouts. Seating layout, room sizes and whether a fourth breakout is essential remain open. |
+| REQ-03 | Budget | Hard requirement | €15,000 excluding VAT for venue hire and AV only. Catering has a separate budget, including when the venue requires an in-house or partner caterer. Confirm the scoped subtotal if a bundle mixes costs, the VAT basis is unclear, or necessary AV is unpriced. |
+| REQ-04 | Date window | Hard requirement | Any date from 9 through 25 March 2027 inclusive is an acceptable fallback. Event hours remain open. |
+| REQ-05 | Preferred dates | Preference | Thursday 18 March and Tuesday 16 March 2027 are both preferred. There is no client-specified order between them. Report only source-supported day-level fit and mark the actual slot to be confirmed. |
+| REQ-06 | Location | Hard requirement | About 20 minutes by train from Utrecht Centraal followed by a short walk from the arrival station. A short walk straight from Utrecht Centraal also fits. The client did not specify a maximum walk time in minutes. |
+| REQ-07 | Wheelchair access | Hard requirement | Wheelchair access is required for the plenary and every breakout room used. Known inaccessibility that prevents the required setup fails. Keep unknown or partial evidence visible with “accessibility to be confirmed”. |
+| REQ-08 | Natural light and Wi-Fi | Quality requirement | Retain the original screening for clearly unacceptable conditions and flag unresolved quality evidence. |
+| REQ-09 | Reply this week | Out of scope for the CLI | A service deadline for the planner. |
 
 The assessment requires a small agent-driven Rust CLI or library with tests that reads the supplied data and returns a ranked shortlist meeting hard requirements. The selected delivery is a local CLI with one documented command and passing `cargo test`. The PDF requires Claude Code and asks for genuine planning artifacts and honest history. GSD is preferred. Earlier business implementation used Codex at the candidate’s direction. This deviated from the Claude Code requirement and must be disclosed. Future business implementation and corrections use Claude Code. Record manual edits if any. Keep `NOTES.md` within two pages, with the required three sections and at least three actual product decisions. The budget is three hours in one or two sittings within a week. At the limit, record the time spent and next steps. The eventual handoff is a private Git repository link shared with Joa under the user's authorisation.
 
+## Decision trace for the resubmission
+
+| Decision | Status | Replacement or retained scope |
+| --- | --- | --- |
+| PD-001 | Partly superseded | 120 is the primary headcount and 80 has its own list. Retain the seated-capacity and breakout evidence rules, including conditional treatment of ambiguous ranges and layouts. |
+| PD-002 | Superseded | Compare €15,000 excluding VAT against venue hire and AV only. Keep exact amounts and quote caveats. A clearly attributable hire or AV amount above the cap can establish failure on its own. Seek an itemised quote where a package or minimum spend includes other services. |
+| PD-003 | Partly superseded | Access to the plenary and the breakouts used is mandatory. Venue-level flags and incomplete room evidence are unresolved. Retain the rule that a documented access failure excludes the affected setup and keep uncertain venues visible. |
+| PD-004 | Superseded | Assess the full 9–25 March 2027 window, with 16 and 18 March preferred. Retain evidence safeguards for yearless March listings, restrictions, lead times and booking confirmation. |
+| PD-005 | Superseded | Use about 20 minutes by train from Utrecht Centraal plus a short walk from the arrival station. The prior Amsterdam/Eindhoven and bus/tram-based screen no longer determines fit. |
+| PD-006 | Retained | Trace all source rows, preserve conflicting or adverse evidence and keep unverified duplicate listings separate. |
+| PD-007 | Partly superseded | Recommend follow-up for 120 first and rank 80-person venues separately. Prioritise usable preferred-date evidence, route fit and quote clarity among the conditional leads. Retain explicit hard failures, quality caveats, stable source IDs and evidence-based explanations. |
+
 ## Working product decisions
 
-All seven decisions are candidate-approved assumptions for the assessment. They are awaiting client confirmation.
+The original submission used the candidate-approved assumptions below. This section is historical. The decision trace above states what the resubmission uses.
 
 ### PD-001 — Attendance and room fit
 
@@ -65,11 +76,11 @@ All seven decisions are candidate-approved assumptions for the assessment. They 
 2. **Budget.** Is €15,000 a firm limit including VAT, catering and mandatory fees? If catering is separate, which costs should count towards the venue limit?
 3. **Accessibility.** Which step-free routes, event rooms and accessible facilities should we verify before booking?
 
-These questions can change capacity or date feasibility, invalidate a quote, or exclude an inaccessible venue. Transport thresholds, ranking order and report size have explicit proposed defaults that can be reviewed without asking a fourth question. No questions were sent.
+These were the first submission’s proposed questions. The follow-up in the resubmission brief resolves the planning headcount, date window, cost scope, required room access and location screen. Exact hours, layout and facility details still need confirmation.
 
 ## Implementation acceptance criteria
 
-The outcomes below use the candidate-approved working policy. Isolate the criterion under test when a venue has several independent issues.
+AC-01–15 below document the original CLI acceptance criteria and test the original policy. The current client criteria are REQ-01–08 above. The [revised shortlist](shortlist.md) applies them to all 30 source rows.
 
 | ID | Given / when / then | Requirement or decision | Task |
 | --- | --- | --- | --- |
